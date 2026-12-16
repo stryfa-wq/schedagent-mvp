@@ -1,0 +1,14 @@
+{
+  "tardiness_weight_by_priority": {
+    "1": 100,
+    "2": 50,
+    "3": 10,
+    "4": 5,
+    "5": 1
+  },
+  "changeover_minute_weight": 1,
+  "changeover_event_weight": 0,
+  "max_time_in_seconds": 10.0,
+  "num_search_workers": 1,
+  "random_seed": 0
+}

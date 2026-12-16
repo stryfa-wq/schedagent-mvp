@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.uv-cache/
+
+# Build
+*.egg-info/
+dist/
+build/
+
+# Generated outputs (the sample input workbook is tracked)
+output/

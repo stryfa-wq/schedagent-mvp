@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "schedagent-mvp"
+version = "0.3.0"
+description = "SchedAgent: a deterministic CP-SAT scheduling kernel, an in-process orchestrator, and an MCP server. Excel is the planner interface."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "SchedAgent contributors" }]
+keywords = ["scheduling", "aps", "or-tools", "cp-sat", "mcp", "manufacturing"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "License :: OSI Approved :: Apache Software License",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "ortools==9.15.6755",
+  "pydantic>=2.7,<3",
+  "openpyxl>=3.1,<4",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.29,<2"]
+dev = ["pytest>=8", "mcp>=1.29,<2"]
+
+[project.scripts]
+aps = "aps_agent.cli:main"
+aps-mcp = "mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aps_agent", "mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
